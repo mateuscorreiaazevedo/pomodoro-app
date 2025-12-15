@@ -1,10 +1,30 @@
 import { useState } from 'react';
-import { Button, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { Button, Platform, TextInput, View } from 'react-native';
 import { createMMKV } from 'react-native-mmkv';
+import './src/styles/globals.css';
 
 const storage = createMMKV({
   id: 'myStorage',
 });
+
+function Input({
+  onChange,
+  value,
+  placeholder,
+}: {
+  value: string;
+  onChange: ((text: string) => void) | undefined;
+  placeholder: string;
+}) {
+  return (
+    <TextInput
+      className="bg-zinc-100 w-full h-14 border border-zinc-300 rounded-2xl px-4 py-1"
+      placeholder={placeholder}
+      onChangeText={onChange}
+      value={value}
+    />
+  );
+}
 
 export default function App() {
   const [name, setName] = useState('');
@@ -16,6 +36,10 @@ export default function App() {
     setName('');
   }
 
+  function handleDelete() {
+    storage.remove('user');
+  }
+
   // eslint-disable-next-line no-console
   console.log(
     Platform.OS,
@@ -23,27 +47,11 @@ export default function App() {
   );
 
   return (
-    <View style={styles.container}>
-      <TextInput placeholder="Nome" onChangeText={setName} value={name} style={styles.input} />
-      <TextInput placeholder="Email" onChangeText={setEmail} value={email} style={styles.input} />
+    <View className="flex-1 justify-center px-8 gap-4">
+      <Input placeholder="Nome" onChange={setName} value={name} />
+      <Input placeholder="Email" onChange={setEmail} value={email} />
       <Button title="salvar" onPress={handleSave} />
+      <Button title="Excluir dados" onPress={handleDelete} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    paddingHorizontal: 32,
-    justifyContent: 'center',
-    gap: 12,
-  },
-  input: {
-    height: 40,
-    borderColor: 'gray',
-    borderWidth: 1,
-    marginBottom: 12,
-    paddingHorizontal: 8,
-  },
-});
