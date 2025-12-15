@@ -7,20 +7,28 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
+  // Ignora pastas e arquivos que não precisam de lint
+  {
+    ignores: [
+      'node_modules/**',
+      '.expo/**',
+      'dist/**',
+      'build/**',
+      '.vscode/**',
+      'android/**',
+      'ios/**',
+      '*.config.js',
+      '*.json',
+    ],
+  },
+  // Configuração para arquivos JS/TS/JSX/TSX
   {
     files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     plugins: { js },
     extends: ['js/recommended'],
     languageOptions: { globals: globals.browser },
-  },
-  tseslint.configs.recommended,
-  pluginReact.configs.flat.recommended,
-  { files: ['**/*.json'], plugins: { json }, language: 'json/json', extends: ['json/recommended'] },
-  prettier,
-  {
     rules: {
       'prettier/prettier': 'error',
-      'react/react-in-jsx-scope': 'off',
       '@typescript-eslint/no-unused-vars': [
         'warn',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
@@ -34,4 +42,30 @@ export default defineConfig([
       'no-undef': 'off',
     },
   },
+  // TypeScript
+  ...tseslint.configs.recommended,
+  // React
+  {
+    files: ['**/*.{jsx,tsx}'],
+    ...pluginReact.configs.flat.recommended,
+    settings: {
+      react: {
+        version: 'detect',
+      },
+    },
+    rules: {
+      'react/react-in-jsx-scope': 'off',
+    },
+  },
+  // JSON (separado, sem as regras de código)
+  {
+    files: ['**/*.json'],
+    plugins: { json },
+    language: 'json/json',
+    rules: {
+      'json/no-duplicate-keys': 'error',
+    },
+  },
+  // Prettier (deve vir por último)
+  prettier,
 ]);
