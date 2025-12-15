@@ -14,7 +14,7 @@ export class MmkvService implements StorageInterface {
     this.storage.set(key, JSON.stringify(value));
   }
 
-  getItem<T>(key: string): T | null {
+  getItem<T = unknown>(key: string): T | null {
     const item = this.storage.getString(key);
     if (!item) {
       return null;

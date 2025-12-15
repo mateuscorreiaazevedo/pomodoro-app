@@ -1,11 +1,7 @@
+import { MmkvService, storageService } from '@infra/services/storage';
+import '@styles/globals.css';
 import { useState } from 'react';
-import { Button, Platform, TextInput, View } from 'react-native';
-import { createMMKV } from 'react-native-mmkv';
-import './src/styles/globals.css';
-
-const storage = createMMKV({
-  id: 'myStorage',
-});
+import { Button, TextInput, View } from 'react-native';
 
 function Input({
   onChange,
@@ -29,22 +25,17 @@ function Input({
 export default function App() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const storage = storageService(new MmkvService());
 
   function handleSave() {
-    storage.set('user', JSON.stringify({ name, email }));
+    storage.setItem('user', JSON.stringify({ name, email }));
     setEmail('');
     setName('');
   }
 
   function handleDelete() {
-    storage.remove('user');
+    storage.removeItem('user');
   }
-
-  // eslint-disable-next-line no-console
-  console.log(
-    Platform.OS,
-    storage.getString('user') ? JSON.parse(storage.getString('user')!) : null
-  );
 
   return (
     <View className="flex-1 justify-center px-8 gap-4">

@@ -6,7 +6,9 @@
   "editor.formatOnPaste": true,
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "explicit"
+    "source.organizeImports": "explicit",
+    "source.addMissingImports.ts": "explicit",
+    "source.sortImports": "explicit"
   },
   "typescript.tsdk": "node_modules/typescript/lib"
 }
