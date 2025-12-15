@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "pomodoro-app",
+    "name": "PomoTimer",
     "slug": "pomodoro-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,7 +13,11 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mateuscorreiaazevedo.pomodoro-app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -21,10 +25,17 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.mateuscorreiaazevedo.PomoTimer"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "39cda013-a9a7-48be-8fd1-98f886fb2cd9"
+      }
+    },
+    "owner": "mateuscorreiaazevedo"
   }
 }
